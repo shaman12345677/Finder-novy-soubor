@@ -1,5 +1,4 @@
 import AppKit
-import ApplicationServices
 import FinderSync
 import SwiftUI
 
@@ -92,37 +91,6 @@ final class NewFileService: NSObject {
     }
 }
 
-enum FinderFolder {
-    static func requestAccess() {
-        let finder = NSAppleEventDescriptor(bundleIdentifier: "com.apple.finder")
-        guard let descriptor = finder.aeDesc else { return }
-        _ = AEDeterminePermissionToAutomateTarget(descriptor, typeWildCard, typeWildCard, true)
-    }
-
-    static func current() -> URL? {
-        requestAccess()
-
-        let source = """
-        tell application "Finder"
-            if (count of windows) is 0 then
-                return POSIX path of (desktop as alias)
-            end if
-            try
-                return POSIX path of ((target of front window) as alias)
-            on error
-                return POSIX path of (desktop as alias)
-            end try
-        end tell
-        """
-
-        var error: NSDictionary?
-        guard let script = NSAppleScript(source: source) else { return nil }
-        let result = script.executeAndReturnError(&error)
-        guard error == nil, let path = result.stringValue, !path.isEmpty else { return nil }
-        return URL(fileURLWithPath: path, isDirectory: true)
-    }
-}
-
 enum ServiceShortcut {
     static let statusKey = "cz.samekt.newfilemenu - Nový soubor - createNewFile"
     static let keyEquivalent = "@~^n"
@@ -142,9 +110,8 @@ enum ServiceShortcut {
         var ours = (status[statusKey] as? [String: Any]) ?? [:]
         ours["enabled_context_menu"] = true
         ours["enabled_services_menu"] = true
-        if ours["key_equivalent"] == nil {
-            ours["key_equivalent"] = keyEquivalent
-        }
+        // Zkratku drží rozšíření Finderu, aby se při ní nespouštěla aplikace.
+        ours.removeValue(forKey: "key_equivalent")
         ours["presentation_modes"] = [
             "ContextMenu": true,
             "FinderPreview": true,
