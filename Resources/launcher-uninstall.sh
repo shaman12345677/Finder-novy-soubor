@@ -1,5 +1,5 @@
 #!/bin/bash
-# Ukončí Nový soubor ve Finderu, odregistruje rozšíření a smaže zkratku služby.
+# Ukončí Nový soubor ve Finderu, odregistruje všechny kopie a smaže zkratku služby.
 # Launcher tento skript spustí před přesunem aplikace do Koše.
 set +e
 
@@ -10,38 +10,7 @@ APP_NAME="Nový soubor ve Finderu"
 STATUS_KEY="cz.samekt.newfilemenu - Nový soubor - createNewFile"
 LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
 
-osascript -e "tell application id \"$HOST_ID\" to quit" >/dev/null 2>&1
-killall NewFileMenuHost >/dev/null 2>&1
-killall NewFileMenuFinderSync >/dev/null 2>&1
-
-unregister_plugin() {
-  local appex="$1"
-  [[ -e "$appex" ]] || return 0
-  pluginkit -r "$appex" >/dev/null 2>&1
-}
-
-if [[ -n "$APP" ]]; then
-  unregister_plugin "$APP/Contents/PlugIns/NewFileMenuFinderSync.appex"
-  "$LSREGISTER" -u "$APP" >/dev/null 2>&1
-fi
-
-while IFS= read -r line; do
-  path="${line##* }"
-  path="${path#"${path%%[![:space:]]*}"}"
-  case "$path" in
-    *NewFileMenuFinderSync.appex) unregister_plugin "$path" ;;
-  esac
-done < <(pluginkit -mAvvv -i "$EXT_ID" 2>/dev/null)
-
-for volume in /Volumes/*; do
-  candidate="$volume/$APP_NAME.app"
-  if [[ -d "$candidate" ]]; then
-    unregister_plugin "$candidate/Contents/PlugIns/NewFileMenuFinderSync.appex"
-    "$LSREGISTER" -u "$candidate" >/dev/null 2>&1
-    hdiutil detach "$volume" -quiet >/dev/null 2>&1
-  fi
-done
-
+# Zkratku sundat jako první, aby ji systém znovu nespustil z jiné kopie.
 /usr/bin/python3 - "$STATUS_KEY" <<'PY'
 import plistlib
 import subprocess
@@ -57,8 +26,85 @@ except Exception:
 status = data.get("NSServicesStatus")
 if isinstance(status, dict):
     drop = [
-        name for name in status
-        if name == key or name.startswith("cz.samekt.newfilemenu ")
+        name for name in list(status)
+        if name == key or str(name).startswith("cz.samekt.newfilemenu ")
+    ]
+    for name in drop:
+        status.pop(name, None)
+    data["NSServicesStatus"] = status
+    subprocess.run(["defaults", "import", "pbs", "-"], input=plistlib.dumps(data), check=False)
+PY
+
+osascript -e "tell application id \"$HOST_ID\" to quit" >/dev/null 2>&1
+killall NewFileMenuHost >/dev/null 2>&1
+killall NewFileMenuFinderSync >/dev/null 2>&1
+
+unregister_app() {
+  local bundle="$1"
+  [[ -d "$bundle" ]] || return 0
+  local appex="$bundle/Contents/PlugIns/NewFileMenuFinderSync.appex"
+  if [[ -e "$appex" ]]; then
+    pluginkit -r "$appex" >/dev/null 2>&1
+  fi
+  "$LSREGISTER" -u "$bundle" >/dev/null 2>&1
+}
+
+if [[ -n "$APP" ]]; then
+  unregister_app "$APP"
+fi
+
+while IFS= read -r line; do
+  path="${line##* }"
+  path="${path#"${path%%[![:space:]]*}"}"
+  case "$path" in
+    *NewFileMenuFinderSync.appex)
+      pluginkit -r "$path" >/dev/null 2>&1
+      unregister_app "${path%/Contents/PlugIns/NewFileMenuFinderSync.appex}"
+      ;;
+  esac
+done < <(pluginkit -mAvvv -i "$EXT_ID" 2>/dev/null)
+
+while IFS= read -r bundle; do
+  [[ -n "$bundle" ]] && unregister_app "$bundle"
+done < <(mdfind "kMDItemCFBundleIdentifier == '$HOST_ID'" 2>/dev/null)
+
+for bundle in \
+  "/Applications/$APP_NAME.app" \
+  "$HOME/Applications/$APP_NAME.app" \
+  "$HOME/.Trash/$APP_NAME.app" \
+  "/tmp/FinderNovySoubor-dist/$APP_NAME.app"
+do
+  unregister_app "$bundle"
+done
+
+for volume in /Volumes/*; do
+  unregister_app "$volume/$APP_NAME.app"
+  if [[ -d "$volume/$APP_NAME.app" ]]; then
+    hdiutil detach "$volume" -quiet >/dev/null 2>&1
+  fi
+done
+
+# Procesy mohly naběhnout znovu, dokud kopie ještě žily v LaunchServices.
+killall NewFileMenuHost >/dev/null 2>&1
+killall NewFileMenuFinderSync >/dev/null 2>&1
+
+/usr/bin/python3 - "$STATUS_KEY" <<'PY'
+import plistlib
+import subprocess
+import sys
+
+key = sys.argv[1]
+try:
+    raw = subprocess.check_output(["defaults", "export", "pbs", "-"])
+    data = plistlib.loads(raw)
+except Exception:
+    raise SystemExit(0)
+
+status = data.get("NSServicesStatus")
+if isinstance(status, dict):
+    drop = [
+        name for name in list(status)
+        if name == key or str(name).startswith("cz.samekt.newfilemenu ")
     ]
     for name in drop:
         status.pop(name, None)
@@ -83,7 +129,7 @@ except Exception:
 value = data.get(key)
 changed = False
 if isinstance(value, list):
-    kept = [item for item in value if "newfilemenu" not in str(item).lower() and "Nový soubor" not in str(item)]
+    kept = [item for item in value if "newfilemenu" not in str(item).lower()]
     if kept != value:
         data[key] = kept
         changed = True
@@ -102,6 +148,7 @@ if changed:
 PY
 
 killall pbs >/dev/null 2>&1
+killall NewFileMenuHost >/dev/null 2>&1
 killall NewFileMenuFinderSync >/dev/null 2>&1
 killall Finder >/dev/null 2>&1
 

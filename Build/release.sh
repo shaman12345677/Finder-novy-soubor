@@ -97,5 +97,7 @@ pluginkit -r "$BUILT_APP/Contents/PlugIns/NewFileMenuFinderSync.appex" >/dev/nul
 pluginkit -r "$APP/Contents/PlugIns/NewFileMenuFinderSync.appex" >/dev/null 2>&1 || true
 "$LSREGISTER" -u "$BUILT_APP" >/dev/null 2>&1 || true
 "$LSREGISTER" -u "$APP" >/dev/null 2>&1 || true
+killall NewFileMenuHost >/dev/null 2>&1 || true
+killall NewFileMenuFinderSync >/dev/null 2>&1 || true
 
 echo "$ROOT/Dist/$APP_NAME.dmg"
