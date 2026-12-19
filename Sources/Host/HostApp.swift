@@ -177,10 +177,6 @@ private struct HostView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Text("Tlačítko přidáš ve Finderu přes Zobrazení → Přizpůsobit panel nástrojů.")
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-
             HStack {
                 Button("Zapnout rozšíření") {
                     FIFinderSyncController.showExtensionManagementInterface()
@@ -191,11 +187,6 @@ private struct HostView: View {
                     refreshStatus()
                 }
             }
-
-            Text("Na jiném Macu přetáhni aplikaci do složky Aplikace, spusť ji a rozšíření zapni.")
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(24)
         .frame(width: 500)

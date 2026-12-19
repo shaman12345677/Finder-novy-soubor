@@ -15,7 +15,7 @@ Ruční instalace:
 5. Pokud se macOS zeptá, povol aplikaci ovládat Finder.
 6. Ve Finderu klikni pravým tlačítkem na pozadí složky a zvol **Nový soubor**, nebo stiskni **Control-Option-Command-N**.
 
-Na Ploše, v Dokumentech a v iCloud Drive použij zkratku **Control-Option-Command-N**, **pravé tlačítko → Služby → Nový soubor**, nebo ve Finderu **Zobrazení → Přizpůsobit panel nástrojů** a přetáhni tlačítko **Nový soubor**.
+Na Ploše, v Dokumentech a v iCloud Drive použij zkratku **Control-Option-Command-N**, **pravé tlačítko → Služby → Nový soubor**, nebo tlačítko **Nový soubor** na panelu Finderu. Finder ho po zapnutí rozšíření přidá sám.
 
 Aplikace je podepsaná Developer ID a notarizovaná, takže ji lze nainstalovat i na jiném Macu.
 
