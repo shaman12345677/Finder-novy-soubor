@@ -1,0 +1,7 @@
+.DS_Store
+Build/ModuleCache/
+Build/*.app/
+Build/*.zip
+Dist/
+*.p8
+.env*

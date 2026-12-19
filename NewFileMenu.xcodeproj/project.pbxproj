@@ -1,0 +1,45 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		B20000000000000000000001 = {isa = PBXBuildFile; fileRef = B20000000000000000000011; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		B20000000000000000000002 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (B20000000000000000000001, ); name = "Embed App Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+		B20000000000000000000003 = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (B20000000000000000000021, B20000000000000000000022, ); path = Sources; sourceTree = "<group>"; };
+		B20000000000000000000004 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "Nový soubor ve Finderu.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20000000000000000000005 = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; path = NewFileMenuFinderSync.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20000000000000000000006 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (B20000000000000000000061, ); runOnlyForDeploymentPostprocessing = 0; };
+		B20000000000000000000007 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (B20000000000000000000062, ); runOnlyForDeploymentPostprocessing = 0; };
+		B20000000000000000000008 = {isa = PBXGroup; children = (B20000000000000000000003, B20000000000000000000009, B20000000000000000000071, B20000000000000000000072, B20000000000000000000073, ); sourceTree = "<group>"; };
+		B20000000000000000000009 = {isa = PBXGroup; children = (B20000000000000000000004, B20000000000000000000005, ); name = Products; sourceTree = "<group>"; };
+		B2000000000000000000000A = {isa = PBXNativeTarget; buildConfigurationList = B20000000000000000000031; buildPhases = (B20000000000000000000032, B20000000000000000000006, B20000000000000000000036, B20000000000000000000002, ); buildRules = (); dependencies = (B20000000000000000000041, ); fileSystemSynchronizedGroups = (B20000000000000000000003, ); name = "Nový soubor ve Finderu"; packageProductDependencies = (); productName = "Nový soubor ve Finderu"; productReference = B20000000000000000000004; productType = "com.apple.product-type.application"; };
+		B2000000000000000000000B = {isa = PBXNativeTarget; buildConfigurationList = B20000000000000000000034; buildPhases = (B20000000000000000000033, B20000000000000000000007, ); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (B20000000000000000000003, ); name = NewFileMenuFinderSync; packageProductDependencies = (); productName = NewFileMenuFinderSync; productReference = B20000000000000000000005; productType = "com.apple.product-type.app-extension"; };
+		B2000000000000000000000C = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2720; TargetAttributes = {B2000000000000000000000A = {CreatedOnToolsVersion = 27.2; }; B2000000000000000000000B = {CreatedOnToolsVersion = 27.2; }; }; }; buildConfigurationList = B20000000000000000000035; compatibilityVersion = "Xcode 15.0"; developmentRegion = cs; hasScannedForEncodings = 0; knownRegions = (cs, en, Base, ); mainGroup = B20000000000000000000008; productRefGroup = B20000000000000000000009; projectDirPath = ""; projectRoot = ""; targets = (B2000000000000000000000A, B2000000000000000000000B, ); };
+		B20000000000000000000011 = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; path = NewFileMenuFinderSync.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20000000000000000000021 = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (FinderExtension/FinderSyncExtension.swift, ); target = B2000000000000000000000A; };
+		B20000000000000000000022 = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (Host/HostApp.swift, ); target = B2000000000000000000000B; };
+		B20000000000000000000031 = {isa = XCConfigurationList; buildConfigurations = (B20000000000000000000051, B20000000000000000000052, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		B20000000000000000000032 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		B20000000000000000000033 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		B20000000000000000000034 = {isa = XCConfigurationList; buildConfigurations = (B20000000000000000000053, B20000000000000000000054, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		B20000000000000000000035 = {isa = XCConfigurationList; buildConfigurations = (B20000000000000000000055, B20000000000000000000056, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		B20000000000000000000036 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (B20000000000000000000074, ); runOnlyForDeploymentPostprocessing = 0; };
+		B20000000000000000000041 = {isa = PBXTargetDependency; target = B2000000000000000000000B; targetProxy = B20000000000000000000042; };
+		B20000000000000000000042 = {isa = PBXContainerItemProxy; containerPortal = B2000000000000000000000C; proxyType = 1; remoteGlobalIDString = B2000000000000000000000B; remoteInfo = NewFileMenuFinderSync; };
+		B20000000000000000000051 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_ENTITLEMENTS = Resources/Host.entitlements; CODE_SIGN_IDENTITY = "Developer ID Application"; CODE_SIGN_STYLE = Manual; DEVELOPMENT_TEAM = 5VL45NGMHA; ENABLE_HARDENED_RUNTIME = YES; EXECUTABLE_NAME = NewFileMenuHost; INFOPLIST_FILE = Resources/Host-Info.plist; MACOSX_DEPLOYMENT_TARGET = 13.0; PRODUCT_BUNDLE_IDENTIFIER = cz.samekt.newfilemenu; PRODUCT_NAME = "Nový soubor ve Finderu"; SDKROOT = macosx; SWIFT_VERSION = 5.0; }; name = Debug; };
+		B20000000000000000000052 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_ENTITLEMENTS = Resources/Host.entitlements; CODE_SIGN_IDENTITY = "Developer ID Application"; CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO; CODE_SIGN_STYLE = Manual; DEVELOPMENT_TEAM = 5VL45NGMHA; ENABLE_HARDENED_RUNTIME = YES; EXECUTABLE_NAME = NewFileMenuHost; INFOPLIST_FILE = Resources/Host-Info.plist; MACOSX_DEPLOYMENT_TARGET = 13.0; PRODUCT_BUNDLE_IDENTIFIER = cz.samekt.newfilemenu; PRODUCT_NAME = "Nový soubor ve Finderu"; SDKROOT = macosx; SWIFT_VERSION = 5.0; }; name = Release; };
+		B20000000000000000000053 = {isa = XCBuildConfiguration; buildSettings = {APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_ENTITLEMENTS = Resources/FinderSync.entitlements; CODE_SIGN_IDENTITY = "Developer ID Application"; CODE_SIGN_STYLE = Manual; DEVELOPMENT_TEAM = 5VL45NGMHA; ENABLE_APP_SANDBOX = YES; ENABLE_HARDENED_RUNTIME = YES; INFOPLIST_FILE = Resources/FinderSync-Info.plist; MACOSX_DEPLOYMENT_TARGET = 13.0; PRODUCT_BUNDLE_IDENTIFIER = cz.samekt.newfilemenu.findersync; PRODUCT_NAME = NewFileMenuFinderSync; SKIP_INSTALL = YES; SDKROOT = macosx; SWIFT_VERSION = 5.0; }; name = Debug; };
+		B20000000000000000000054 = {isa = XCBuildConfiguration; buildSettings = {APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_ENTITLEMENTS = Resources/FinderSync.entitlements; CODE_SIGN_IDENTITY = "Developer ID Application"; CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO; CODE_SIGN_STYLE = Manual; DEVELOPMENT_TEAM = 5VL45NGMHA; ENABLE_APP_SANDBOX = YES; ENABLE_HARDENED_RUNTIME = YES; INFOPLIST_FILE = Resources/FinderSync-Info.plist; MACOSX_DEPLOYMENT_TARGET = 13.0; PRODUCT_BUNDLE_IDENTIFIER = cz.samekt.newfilemenu.findersync; PRODUCT_NAME = NewFileMenuFinderSync; SKIP_INSTALL = YES; SDKROOT = macosx; SWIFT_VERSION = 5.0; }; name = Release; };
+		B20000000000000000000055 = {isa = XCBuildConfiguration; buildSettings = {MACOSX_DEPLOYMENT_TARGET = 13.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; }; name = Debug; };
+		B20000000000000000000056 = {isa = XCBuildConfiguration; buildSettings = {MACOSX_DEPLOYMENT_TARGET = 13.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; }; name = Release; };
+		B20000000000000000000061 = {isa = PBXBuildFile; fileRef = B20000000000000000000063; };
+		B20000000000000000000062 = {isa = PBXBuildFile; fileRef = B20000000000000000000063; };
+		B20000000000000000000063 = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FinderSync.framework; path = System/Library/Frameworks/FinderSync.framework; sourceTree = SDKROOT; };
+		B20000000000000000000071 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Resources/Host.entitlements; sourceTree = "<group>"; };
+		B20000000000000000000072 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Resources/FinderSync.entitlements; sourceTree = "<group>"; };
+		B20000000000000000000073 = {isa = PBXFileReference; lastKnownFileType = image.icns; path = Resources/AppIcon.icns; sourceTree = "<group>"; };
+		B20000000000000000000074 = {isa = PBXBuildFile; fileRef = B20000000000000000000073; };
+	};
+	rootObject = B2000000000000000000000C;
+}
